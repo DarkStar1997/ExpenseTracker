@@ -71,22 +71,25 @@ function setupSheet_(setup) {
 
   setup.getRange("C3").setValue("Individual Categories").setFontWeight("bold");
   setup.getRange("C4:C10").setValues([
-    ["Transportation"],
-    ["Food"],
+    ["Travel"],
     ["Online Shopping"],
+    ["Food"],
     ["Miscellaneous"],
     ["Health"],
-    ["Personal Care"],
+    ["Parlour"],
     ["Entertainment"]
   ]);
 
   setup.getRange("E3").setValue("Shared Categories").setFontWeight("bold");
-  setup.getRange("E4:E8").setValues([
-    ["Groceries"],
-    ["Household"],
-    ["Dining Out"],
+  setup.getRange("E4:E11").setValues([
     ["Online Shopping"],
-    ["Utilities"]
+    ["Groceries"],
+    ["Mimi"],
+    ["Bills"],
+    ["Dining"],
+    ["Travel"],
+    ["Household Expenses"],
+    ["Gifting"]
   ]);
 
   setup.getRange("G3").setValue("Expense Type").setFontWeight("bold");
@@ -313,12 +316,12 @@ function addDummyExpenses() {
   if (!sh) throw new Error("Run buildExpenseTracker() first.");
 
   const rows = [
-    [new Date(2026, 0, 1), "", "Big annual payment", "Shared", "Dining Out", 20000, "RMG", "", "", ""],
-    [new Date(2026, 0, 2), "", "Lunch", "Shared", "Dining Out", 1000, "Split", "", "", ""],
+    [new Date(2026, 0, 1), "", "Big annual payment", "Shared", "Dining", 20000, "RMG", "", "", ""],
+    [new Date(2026, 0, 2), "", "Lunch", "Shared", "Dining", 1000, "Split", "", "", ""],
     [new Date(2026, 0, 3), "", "Groceries weekly", "Shared", "Groceries", 2100, "Split", "", "", ""],
     [new Date(2026, 0, 8), "", "Medicine", "Individual", "Health", 1499, "MD", "", "", ""],
-    [new Date(2026, 1, 1), "", "Electricity bill", "Shared", "Utilities", 1850, "MD", "", "", ""],
-    [new Date(2026, 1, 2), "", "Cab ride", "Individual", "Transportation", 280, "RMG", "", "", ""]
+    [new Date(2026, 1, 1), "", "Electricity bill", "Shared", "Bills", 1850, "MD", "", "", ""],
+    [new Date(2026, 1, 2), "", "Cab ride", "Individual", "Travel", 280, "RMG", "", "", ""]
   ];
 
   sh.getRange(2, 1, rows.length, rows[0].length).setValues(rows);
